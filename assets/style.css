@@ -1,0 +1,431 @@
+/* Lottie Playground — оформление.
+   Одна палитра на две темы: меняется только подложка. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --surface-soft: #eef2ee;
+  --ink: #16211c;
+  --muted: #5d6c65;
+  --line: rgba(22, 33, 28, 0.11);
+  --line-strong: rgba(22, 33, 28, 0.2);
+  --accent: #c4632f;
+  --accent-soft: rgba(224, 122, 70, 0.16);
+  --stage: #fbfcfa;
+  --code-bg: #111816;
+  --code-ink: #d6e2da;
+  --shadow: 0 1px 2px rgba(22, 33, 28, 0.05), 0 18px 40px -24px rgba(22, 33, 28, 0.35);
+  --focus: #1f6f52;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101413;
+    --surface: #161d1b;
+    --surface-soft: #1d2624;
+    --ink: #e9efea;
+    --muted: #93a39b;
+    --line: rgba(233, 239, 234, 0.12);
+    --line-strong: rgba(233, 239, 234, 0.22);
+    --accent: #e8925f;
+    --accent-soft: rgba(232, 146, 95, 0.18);
+    --stage: #121817;
+    --code-bg: #0b100f;
+    --code-ink: #cfe0d6;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+    --focus: #7cc9a8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) clamp(18px, 4vw, 40px) clamp(40px, 6vw, 72px);
+}
+
+/* ---------- Шапка ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.05rem, 5.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 16ch;
+}
+
+.lead {
+  margin: 16px 0 0;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Сцена ---------- */
+
+.stage-card {
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: clamp(10px, 1.6vw, 16px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: var(--stage);
+  overflow: hidden;
+}
+
+#lottie-stage {
+  position: absolute;
+  inset: 0;
+}
+
+#lottie-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.progress {
+  position: relative;
+  height: 2px;
+  margin: 14px 4px 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--accent);
+  border-radius: 2px;
+  will-change: width;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 10px 4px 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.meta__frames {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Управление ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(18px, 2.4vw, 24px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn__icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.seg__label {
+  padding: 0 10px 0 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.seg .btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-color: transparent;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+
+.seg .btn:hover {
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.seg .btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.controls__spacer {
+  flex: 1 1 24px;
+}
+
+/* ---------- Модальное окно с JSON ---------- */
+
+dialog {
+  width: min(760px, 92vw);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(8, 12, 11, 0.5);
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal__actions .btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+}
+
+.modal__body {
+  margin: 0;
+  padding: 16px 20px 20px;
+  max-height: 62vh;
+  overflow: auto;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.78125rem;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.copied {
+  color: var(--accent);
+}
+
+/* ---------- Резервное сообщение ---------- */
+
+.fallback {
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.fallback[hidden] {
+  display: none;
+}
+
+.fallback h2 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.fallback p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.fallback code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* ---------- Доступность ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    max-width: none;
+  }
+
+  .controls > .btn,
+  .seg {
+    flex: 1 1 auto;
+  }
+
+  .seg {
+    justify-content: space-between;
+  }
+
+  .controls__spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .seg {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .seg__label {
+    padding: 0 2px 0 8px;
+  }
+
+  .seg .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

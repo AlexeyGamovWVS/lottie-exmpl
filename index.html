@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Векторная Lottie-анимация «рост и данные» с панелью управления. Работает офлайн, прямо из файловой системы."
+    />
+    <title>Lottie Playground</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232E7A5F'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E07A46'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Lottie · офлайн</p>
+        <h1>Данные собираются в рост</h1>
+        <p class="lead">
+          Разрозненные столбики встают на место, по их вершинам проходит линия
+          тренда, а импульс доводит композицию до пика. Цикл бесшовный: последний
+          кадр возвращается в первый.
+        </p>
+      </header>
+
+      <section class="stage-card" aria-label="Просмотр анимации">
+        <div class="stage">
+          <div
+            id="lottie-stage"
+            role="img"
+            aria-label="Анимация: пять столбиков растут слева направо, по их вершинам проводится линия тренда и проходит светящаяся точка"
+          ></div>
+
+          <div class="fallback" id="fallback" hidden>
+            <h2>Анимация не загрузилась</h2>
+            <p id="fallback-text">Не удалось найти данные анимации.</p>
+            <p id="fallback-hint"></p>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <div class="progress__bar" id="progress-bar"></div>
+        </div>
+
+        <div class="meta">
+          <span id="stage-note">Бесшовный цикл · 180 кадров · 60 fps</span>
+          <span class="meta__frames" id="frame-label">0 / 180 кадр</span>
+        </div>
+
+        <div class="controls" role="group" aria-label="Управление анимацией">
+          <button
+            class="btn"
+            id="btn-play"
+            type="button"
+            aria-pressed="true"
+            aria-label="Пауза"
+            title="Play / Pause — пробел"
+          >
+            <svg
+              class="btn__icon"
+              id="btn-play-icon"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="3" y="2" width="3.6" height="12" rx="1.2"></rect>
+              <rect x="9.4" y="2" width="3.6" height="12" rx="1.2"></rect>
+            </svg>
+            <span id="btn-play-label">Пауза</span>
+          </button>
+
+          <div class="seg" role="group" aria-label="Скорость воспроизведения">
+            <span class="seg__label" aria-hidden="true">Скорость</span>
+            <button class="btn" type="button" data-speed="0.5" aria-pressed="false" aria-label="Скорость 0,5">
+              0.5×
+            </button>
+            <button class="btn" type="button" data-speed="1" aria-pressed="true" aria-label="Скорость 1">
+              1×
+            </button>
+            <button class="btn" type="button" data-speed="1.5" aria-pressed="false" aria-label="Скорость 1,5">
+              1.5×
+            </button>
+            <button class="btn" type="button" data-speed="2" aria-pressed="false" aria-label="Скорость 2">
+              2×
+            </button>
+          </div>
+
+          <button
+            class="btn"
+            id="btn-reverse"
+            type="button"
+            aria-pressed="false"
+            aria-label="Реверс направления"
+            title="Reverse — клавиша R"
+          >
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M3 3.4v9.2c0 .8.9 1.3 1.6.8l6.5-4.6a1 1 0 0 0 0-1.6L4.6 2.6C3.9 2.1 3 2.6 3 3.4z"
+              ></path>
+              <rect x="2.2" y="2" width="1.4" height="12" rx="0.7"></rect>
+            </svg>
+            Реверс
+          </button>
+
+          <span class="controls__spacer"></span>
+
+          <button
+            class="btn"
+            id="btn-json"
+            type="button"
+            aria-label="Показать JSON анимации"
+            title="JSON анимации"
+          >
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M5.6 2.4 3.4 8l2.2 5.6M10.4 2.4 12.6 8l-2.2 5.6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            Показать JSON
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="json-dialog" aria-labelledby="json-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="json-title">assets/animation.js</h2>
+        <div class="modal__actions">
+          <button class="btn" id="btn-copy" type="button" aria-label="Скопировать JSON анимации">
+            Скопировать
+          </button>
+          <button class="btn" id="btn-close" type="button" aria-label="Закрыть окно с JSON">
+            Закрыть
+          </button>
+        </div>
+      </div>
+      <pre class="modal__body" id="json-code" tabindex="0"></pre>
+    </dialog>
+
+    <noscript>
+      <p style="max-width: 60ch; margin: 24px auto; padding: 0 20px">
+        Для анимации и панели управления нужен JavaScript. Включите его и
+        обновите страницу.
+      </p>
+    </noscript>
+
+    <script src="assets/lottie.min.js" defer></script>
+    <script src="assets/animation.js" defer></script>
+    <script src="assets/app.js" defer></script>
+  </body>
+</html>
